@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💛 Mera Adha Dil — For Api 💛</title>
+<meta name="description" content="A goodbye, and a promise, for Api.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS — vivid sunset/candy palette, playful bold type
+   ============================================================ */
+:root{
+  --pink:     #ff2d78;
+  --pink-lt:  #ff6fa5;
+  --orange:   #ff7a3d;
+  --gold:     #ffc93c;
+  --purple:   #7b2ff7;
+  --purple-lt:#a06bff;
+  --ink:      #1a0b2e;
+  --ink-2:    #250f45;
+  --cream:    #fff8f0;
+  --white:    #ffffff;
+
+  --font-display: 'Baloo 2', 'Fredoka', sans-serif;
+  --font-body:    'Poppins', -apple-system, sans-serif;
+  --font-urdu:    'Noto Nastaliq Urdu', serif;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family:var(--font-body);
+  color:var(--white);
+  background: linear-gradient(-45deg, var(--ink), #3a1466, var(--purple), #d61f6d, var(--ink-2));
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  position:relative;
+}
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@media (prefers-reduced-motion: reduce){
+  body{ animation:none; }
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+
+::selection{ background:var(--gold); color:var(--ink); }
+
+/* floating hearts ambience */
+#hearts-layer{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.heart-p{
+  position:absolute; bottom:-40px; opacity:0;
+  animation: rise linear forwards;
+  filter:drop-shadow(0 0 6px rgba(255,45,120,.5));
+}
+@keyframes rise{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg) scale(.6); opacity:0; }
+  12%{ opacity:.9; }
+  85%{ opacity:.6; }
+  100%{ transform:translateY(-105vh) translateX(var(--drift,20px)) rotate(25deg) scale(1); opacity:0; }
+}
+
+.screen{
+  position:relative; z-index:3;
+  min-height:100vh;
+  display:none;
+  flex-direction:column; align-items:center; justify-content:center;
+  padding: 32px 20px 64px;
+  text-align:center;
+}
+.screen.active{ display:flex; }
+.screen.fade-in{ animation: fadeUp .7s var(--ease) both; }
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(24px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.eyebrow{
+  font-family:var(--font-body); font-weight:600; letter-spacing:.3em;
+  text-transform:uppercase; font-size:12px; color:var(--gold);
+  margin-bottom:14px;
+}
+
+h1,h2{
+  font-family:var(--font-display); font-weight:700;
+  line-height:1.15; margin:0 0 16px;
+  text-shadow: 0 4px 24px rgba(0,0,0,.35);
+}
+h1{ font-size:clamp(28px,7vw,46px); }
+h2{ font-size:clamp(22px,5.5vw,32px); }
+
+p{ font-size:16px; line-height:1.7; color:rgba(255,255,255,.88); max-width:560px; }
+
+.btn{
+  font-family:var(--font-display); font-weight:700; font-size:17px;
+  border:none; border-radius:999px; padding:16px 36px; cursor:pointer;
+  color:var(--ink); background:linear-gradient(90deg,var(--gold),var(--orange));
+  box-shadow:0 10px 30px rgba(255,122,61,.4);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn:hover{ transform:translateY(-3px) scale(1.03); box-shadow:0 14px 36px rgba(255,122,61,.55); }
+.btn:active{ transform:translateY(0) scale(.98); }
+
+/* ============================================================
+   SCREEN 1 — PASSWORD GATE
+   ============================================================ */
+.lock-heart{ font-size:56px; margin-bottom:8px; animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+
+.pin-boxes{ display:flex; gap:12px; margin:28px 0 10px; }
+.pin-boxes input{
+  width:52px; height:64px; text-align:center; font-size:26px; font-weight:700;
+  font-family:var(--font-display); color:var(--ink);
+  border:none; border-radius:16px; background:var(--cream);
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
+  outline:none; transition: box-shadow .2s, transform .2s;
+}
+.pin-boxes input:focus{ box-shadow:0 0 0 3px var(--gold), 0 8px 22px rgba(0,0,0,.25); transform:translateY(-2px); }
+.pin-boxes.shake{ animation: shake .45s; }
+@keyframes shake{
+  0%,100%{ transform:translateX(0); }
+  20%{ transform:translateX(-10px); }
+  40%{ transform:translateX(10px); }
+  60%{ transform:translateX(-8px); }
+  80%{ transform:translateX(8px); }
+}
+.pin-hint{ font-size:13px; color:rgba(255,255,255,.55); margin-top:6px; }
+.pin-error{ color:var(--pink-lt); font-size:14px; font-weight:600; min-height:20px; margin-top:10px; }
+
+/* ============================================================
+   SCREEN 2 — THE QUESTION (dodging No button)
+   ============================================================ */
+.question-box{ max-width:480px; }
+.btn-row{
+  position:relative;
+  display:flex; gap:24px; justify-content:center; align-items:center;
+  margin-top:36px; min-height:70px; width:100%; max-width:420px;
+}
+#btnYes{ position:relative; z-index:2; }
+#btnNo{
+  position:relative; z-index:2;
+  background:transparent; border:2px solid rgba(255,255,255,.5); color:var(--white);
+  font-family:var(--font-display); font-weight:600; font-size:16px;
+  border-radius:999px; padding:14px 30px; cursor:pointer;
+  transition: left .28s var(--ease), top .28s var(--ease), transform .15s;
+}
+.btn-row.dodging #btnNo{ position:absolute; }
+.no-caption{ font-size:12px; color:rgba(255,255,255,.45); margin-top:14px; }
+
+/* ============================================================
+   SCREEN 3 — GALLERY
+   ============================================================ */
+.gallery-wrap{ max-width:880px; width:100%; }
+.gallery-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:16px; margin:32px 0 44px; width:100%;
+}
+.photo-frame{
+  aspect-ratio:4/5; border-radius:20px; overflow:hidden;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  border:4px solid rgba(255,255,255,.15);
+  transform:rotate(var(--r,0deg));
+  transition: transform .3s var(--ease);
+}
+.photo-frame:nth-child(1){ --r:-3deg; }
+.photo-frame:nth-child(2){ --r:2deg; }
+.photo-frame:nth-child(3){ --r:-1.5deg; }
+.photo-frame:nth-child(4){ --r:3deg; }
+.photo-frame:nth-child(5){ --r:-2deg; }
+.photo-frame:nth-child(6){ --r:1.5deg; }
+.photo-frame:hover{ transform:rotate(0deg) scale(1.04); }
+.photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.photo-frame .ph-fallback{ font-size:13px; padding:12px; color:rgba(255,255,255,.8); font-weight:500; }
+
+.half-heart-btn{
+  font-family:var(--font-display); font-weight:700; font-size:18px;
+  border:none; border-radius:999px; padding:18px 40px; cursor:pointer;
+  color:var(--white); background:linear-gradient(90deg,var(--pink),var(--purple));
+  box-shadow:0 12px 34px rgba(123,47,247,.45);
+  animation: glow 2.4s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{ box-shadow:0 12px 34px rgba(123,47,247,.45); }
+  50%{ box-shadow:0 16px 42px rgba(255,45,120,.55); }
+}
+
+/* ============================================================
+   SCREEN 4 — POETRY
+   ============================================================ */
+.poetry-wrap{ max-width:640px; width:100%; }
+.poem-card{
+  background:rgba(255,255,255,.07); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.15); border-radius:22px;
+  padding:32px 26px; margin:24px 0;
+}
+.poem-card p{
+  font-family:var(--font-urdu); font-size:24px; line-height:2.1;
+  direction:rtl; color:var(--cream); margin:0; max-width:none;
+}
+
+/* ============================================================
+   SCREEN 5 — FINAL MESSAGE
+   ============================================================ */
+.msg-wrap{ max-width:640px; width:100%; }
+.msg-card{
+  background:linear-gradient(160deg, rgba(255,201,60,.12), rgba(255,45,120,.10));
+  border:1px solid rgba(255,201,60,.3); border-radius:26px;
+  padding:36px 26px; box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.msg-card p{
+  font-family:var(--font-urdu); font-size:23px; line-height:2.3;
+  direction:rtl; color:var(--white); max-width:none; text-align:right;
+}
+.signoff{
+  font-family:var(--font-display); font-weight:700; font-size:20px;
+  color:var(--gold); margin-top:22px;
+}
+
+.scroll-cue{ margin-top:40px; font-size:13px; color:rgba(255,255,255,.5); letter-spacing:.2em; text-transform:uppercase; }
+.scroll-cue span{ display:inline-block; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+</style>
+</head>
+<body>
+
+<div id="hearts-layer"></div>
+
+<main>
+
+  <!-- ============ SCREEN 1: PASSWORD ============ -->
+  <section id="screen-lock" class="screen active fade-in">
+    <div class="lock-heart">💛</div>
+    <div class="eyebrow">Ye khaas tumhare liye hai</div>
+    <h1>Sirf ek dil hi<br>ye qufl khol sakta hai</h1>
+    <p>Apna khaas din yahan likho — sirf tum jaanti ho ye kab hai.</p>
+    <div class="pin-boxes" id="pinBoxes">
+      <input type="tel" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="tel" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="tel" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="tel" maxlength="1" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="pin-error" id="pinError"></div>
+    <div class="pin-hint">DD MM 💛</div>
+  </section>
+
+  <!-- ============ SCREEN 2: THE QUESTION ============ -->
+  <section id="screen-question" class="screen">
+    <div class="question-box">
+      <div class="eyebrow">Sirf ek sawaal</div>
+      <h1>Ap mere liye<br>meri zindagi se bhi<br>zyada aham hai.</h1>
+      <p style="margin:0 auto 6px;">Kya apko ye pata hai?</p>
+      <div class="btn-row" id="btnRow">
+        <button class="btn" id="btnYes">Haan 💛</button>
+        <button id="btnNo">Nahi</button>
+      </div>
+      <div class="no-caption">(spoiler: sirf ek jawab sahi hai)</div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3: GALLERY ============ -->
+  <section id="screen-gallery" class="screen">
+    <div class="gallery-wrap">
+      <div class="eyebrow">Tumhare liye banayi gayi</div>
+      <h2>Kuch tasveerein, tumhare naam</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="photo-frame"><img src="images/1.webp" alt=""></div>
+        <div class="photo-frame"><img src="images/2.png" alt=""></div>
+        <div class="photo-frame"><img src="images/3.png" alt=""></div>
+        <div class="photo-frame"><img src="images/4.webp" alt=""></div>
+        <div class="photo-frame"><img src="images/5.webp" alt=""></div>
+      </div>
+      <button class="half-heart-btn" id="btnHalfHeart">Click Here My Half Heart 💜</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4: POETRY ============ -->
+  <section id="screen-poetry" class="screen">
+    <div class="poetry-wrap">
+      <div class="eyebrow">Tumhare naam</div>
+      <h2>Kuch alfaaz, dil se</h2>
+      <div class="poem-card">
+        <p>یہ جدائی بھی کوئی حد نہ رکھے گی<br>فاصلوں کو دعا ہی تو کم کرے گی<br>نہ دن معلوم، نہ وہ گھڑی معلوم<br>بس اتنا معلوم ہے — انتظار ختم ہو گا ایک دن</p>
+      </div>
+      <div class="poem-card">
+        <p>ہر شام تیری یاد لیے بیٹھوں گا<br>ہر دعا میں تیرا نام لیے بیٹھوں گا<br>ملاقات کا وقت ابھی طے نہیں<br>پر یہ دل، تیرے آنے تک جیے گا</p>
+      </div>
+      <button class="btn" id="btnLastMsg">One Last Msg for you by my heart 💌</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5: FINAL MESSAGE ============ -->
+  <section id="screen-final" class="screen">
+    <div class="msg-wrap">
+      <div class="eyebrow">Meri taraf se, aakhri baar</div>
+      <h2>Ek Msg, Meri Zindagi Ke Liye</h2>
+      <div class="msg-card">
+        <p>
+          اے میری زندگی کی سب سے بہتر لڑکی، میں آپ کو کیسے بتاؤں آپ میرے لیے کیا ہیں، میں آپ کو کیسے بتاؤں آپ کو کتنا چاہتا ہوں۔
+          میری بات کا مطلب غلط نہ لینا، پر میں بیان نہیں کر سکتا۔ میں نے جو لمحات آپ کے ساتھ گزارے، جو باتیں آپ کے ساتھ کیں،
+          جو راز آپ نے مجھے بتائے اور جو میں نے آپ کو بتائے (مجھ پر بھروسا کر کے)، انہیں میں چاہ کر بھی کبھی زندگی میں نہیں بھول سکتا۔
+          اے میری پیاری، اپنا خیال رکھا کرو۔ اتنی دعائیں مانگنے کے بعد اللہ نے مجھے آپ سے نوازا ہے، اپنا خیال رکھا کرے۔
+          آپ میرے لیے بہت اہم ہیں، آپ نہیں جان سکتیں آپ میرے لیے کیا ہیں۔ بے شک میرا وہ مقام نہیں جو میں سمجھتا ہوں،
+          پر اتنا تو میں بھی جانتا ہوں کہ میرے پر آپ نے بھروسا کیا ہے، اور آپ کا بھروسا بے فائدہ نہیں ہے۔
+          آپ کا بھروسا برقرار رہے گا تا حیات۔
+        </p>
+        <p>
+          اختتام پر میں یہی کہنا چاہوں گا آپ سے کہ: میں نہیں جانتا کہ اب میری آپ سے دوبارہ کب بات ہو گی،
+          پر اتنا جانتا ہوں کہ ضرور ہو گی۔ بس اپنا خیال رکھنا اور مجھے ہمیشہ اپنی دعا میں یاد رکھنا،
+          اور آپ میری ہر دعا کی پہلی دعا ہیں۔ اللہ آپ کو دنیا اور آخرت کی ہر خوشی، ہر کامیابی عطا فرمائے، آمین ثم آمین۔
+        </p>
+        <div class="signoff">Take care my life, my heart.<br>Allah Hafiz 💛</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- floating hearts ambience ---------- */
+(function(){
+  const layer = document.getElementById('hearts-layer');
+  const emojis = ['💛','💜','🧡','💗'];
+  function spawn(){
+    const h = document.createElement('span');
+    h.className = 'heart-p';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (14 + Math.random()*16) + 'px';
+    h.style.setProperty('--drift', (Math.random()*80-40) + 'px');
+    h.style.animationDuration = (7 + Math.random()*6) + 's';
+    layer.appendChild(h);
+    setTimeout(()=> h.remove(), 14000);
+  }
+  setInterval(spawn, 900);
+  for(let i=0;i<5;i++) setTimeout(spawn, i*300);
+})();
+
+/* ---------- screen navigation ---------- */
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=> s.classList.remove('active','fade-in'));
+  const next = document.getElementById(id);
+  next.classList.add('active','fade-in');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ---------- SCREEN 1: password gate ---------- */
+(function(){
+  const CODE = '2210'; // 22 October
+  const boxes = document.querySelectorAll('#pinBoxes input');
+  const errorEl = document.getElementById('pinError');
+  const wrap = document.getElementById('pinBoxes');
+
+  boxes.forEach((box, i)=>{
+    box.addEventListener('input', ()=>{
+      box.value = box.value.replace(/[^0-9]/g,'').slice(0,1);
+      if(box.value && boxes[i+1]) boxes[i+1].focus();
+      checkCode();
+    });
+    box.addEventListener('keydown', (e)=>{
+      if(e.key === 'Backspace' && !box.value && boxes[i-1]) boxes[i-1].focus();
+    });
+  });
+
+  function checkCode(){
+    const entered = Array.from(boxes).map(b=>b.value).join('');
+    if(entered.length === 4){
+      if(entered === CODE){
+        errorEl.textContent = '';
+        setTimeout(()=> goTo('screen-question'), 300);
+      } else {
+        errorEl.textContent = 'Ye date nahi hai... phir se socho 💭';
+        wrap.classList.add('shake');
+        setTimeout(()=>{
+          wrap.classList.remove('shake');
+          boxes.forEach(b=> b.value='');
+          boxes[0].focus();
+        }, 500);
+      }
+    }
+  }
+  boxes[0].focus();
+})();
+
+/* ---------- SCREEN 2: dodging No button ---------- */
+(function(){
+  const row = document.getElementById('btnRow');
+  const yes = document.getElementById('btnYes');
+  const no = document.getElementById('btnNo');
+
+  function dodge(){
+    row.classList.add('dodging');
+    const maxX = row.clientWidth - no.offsetWidth - 8;
+    const maxY = row.clientHeight - no.offsetHeight - 8;
+    const x = Math.max(0, Math.random()*maxX);
+    const y = Math.max(0, Math.random()*maxY);
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+  }
+
+  ['pointerenter','pointerdown','touchstart','click'].forEach(evt=>{
+    no.addEventListener(evt, (e)=>{
+      e.preventDefault();
+      dodge();
+    }, {passive:false});
+  });
+
+  yes.addEventListener('click', ()=> goTo('screen-gallery'));
+})();
+
+/* ---------- SCREEN 3 -> 4 ---------- */
+document.getElementById('btnHalfHeart').addEventListener('click', ()=> goTo('screen-poetry'));
+
+/* ---------- SCREEN 4 -> 5 ---------- */
+document.getElementById('btnLastMsg').addEventListener('click', ()=> goTo('screen-final'));
+</script>
+
+</body>
+</html>
